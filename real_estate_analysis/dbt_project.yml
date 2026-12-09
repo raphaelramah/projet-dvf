@@ -21,6 +21,7 @@ vars:
   dvf_departements: ["59"]
   dvf_years: [2022, 2023]
   dvf_reload: false
+  exclude_packages: ["elementary"]
 
 clean-targets:
   - "target"
