@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: fct_neuf_par_iris
+    description: >
+      Une ligne par IRIS du Nord. Prix au m² du neuf (pire, médian, meilleur cas),
+      volume de ventes et ticket médian, sur 2022 et 2023 regroupées. Les prix ne sont
+      affichés que si l'IRIS compte au moins 10 ventes de logements connus ; sinon
+      seuls les effectifs sont renseignés, sans repli sur la commune.
+    columns:
+      - name: code_iris
+        description: Code de l'IRIS (quartier), clé du modèle.
+        data_tests:
+          - unique
+          - not_null
+      - name: nom_iris
+        description: Nom de l'IRIS.
+      - name: code_insee
+        description: Code INSEE de la commune de l'IRIS.
+      - name: nom_commune
+        description: Nom de la commune de l'IRIS.
+      - name: seuil_atteint
+        description: Vrai si l'IRIS a au moins 10 ventes de logements connus, donc des prix affichés.
+        data_tests:
+          - not_null
+      - name: nb_ventes_connues
+        description: Nombre de ventes de logements connus de l'IRIS (volume).
+      - name: nb_ventes_logements
+        description: Nombre de ventes de logements connus et probables de l'IRIS (volume avec les probables).
+      - name: nb_parcelles
+        description: Nombre de parcelles distinctes derrière les logements connus, indicateur de confiance (un programme est souvent une parcelle).
+      - name: ticket_median
+        description: Prix médian par vente, en euros. Vide sous le seuil.
+      - name: nb_ventes_prix
+        description: Nombre de ventes retenues pour le prix au m² (logements connus entre les bornes de prix).
+      - name: prix_m2_p10
+        description: Pire cas, prix au m² sous lequel se situent 10 % des ventes, en euros. Vide sous le seuil.
+      - name: prix_m2_p50
+        description: Cas médian, prix médian au m², en euros. Vide sous le seuil.
+      - name: prix_m2_p90
+        description: Meilleur cas, prix au m² sous lequel se situent 90 % des ventes, en euros. À lire avec prudence quand les ventes sont peu nombreuses. Vide sous le seuil.

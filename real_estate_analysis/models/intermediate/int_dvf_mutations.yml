@@ -1,0 +1,33 @@
+# Ce fichier décrit le modèle et définit les tests automatiques.
+# Le contrôle de structure du projet (dbt-project-evaluator) fait échouer
+# la CI si un modèle ou une colonne n'est pas documenté.
+version: 2
+
+models:
+  - name: int_dvf_mutations
+    description: >
+      Une ligne par vente (mutation) DVF. Le prix est dédoublonné par
+      id_mutation et la surface de terrain est sommée sur les parcelles distinctes.
+    columns:
+      - name: id_mutation
+        description: Identifiant unique de la vente (clé du modèle).
+        data_tests:
+          - unique
+          - not_null
+      - name: date_mutation
+        description: Date de la vente.
+      - name: nature_mutation
+        description: Nature de la vente (vente, vente en l'état futur d'achèvement, vente de terrain à bâtir...).
+      - name: valeur_fonciere
+        description: Prix de la vente, en euros, une seule fois par vente.
+      - name: surface_terrain_totale
+        description: Somme des surfaces de terrain des parcelles distinctes de la vente, en m². Vide si aucune surface n'est renseignée.
+      - name: surface_bati_logements
+        description: Somme des surfaces bâties des maisons et appartements de la vente, en m². Vide si la vente n'en contient pas.
+      - name: categorie_vente
+        description: >
+          Classification des ventes de neuf : logement_connu, logement_probable,
+          indetermine (exclu), autre (exclu). Vide pour les ventes qui ne sont pas du neuf.
+        data_tests:
+          - accepted_values:
+              values: ['logement_connu', 'logement_probable', 'indetermine', 'autre']
