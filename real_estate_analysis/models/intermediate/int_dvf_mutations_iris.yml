@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: int_dvf_mutations_iris
+    description: >
+      Une ligne par vente (mutation) DVF, avec le quartier (IRIS) auquel elle est
+      rattachée par ses coordonnées GPS. Les ventes à cheval sur plusieurs quartiers,
+      hors contour ou sans coordonnées n'ont pas de code_iris.
+    columns:
+      - name: id_mutation
+        description: Identifiant unique de la vente (clé du modèle).
+        data_tests:
+          - unique
+          - not_null
+      - name: a_des_coordonnees
+        description: Vrai si au moins une ligne de la vente a une longitude et une latitude.
+      - name: nb_iris
+        description: Nombre de quartiers distincts dans lesquels tombent les points de la vente (0 si aucun).
+      - name: code_iris
+        description: Code du quartier (IRIS), renseigné seulement si la vente tombe dans un seul quartier.
+      - name: statut_iris
+        description: >
+          Résultat du rattachement : rattache, a_cheval, hors_contour ou sans_coordonnees.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['rattache', 'a_cheval', 'hors_contour', 'sans_coordonnees']
