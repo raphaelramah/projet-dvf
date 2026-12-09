@@ -23,5 +23,4 @@ models:
           Résultat du rattachement : rattache, a_cheval, hors_contour ou sans_coordonnees.
         data_tests:
           - accepted_values:
-              arguments:
-                values: ['rattache', 'a_cheval', 'hors_contour', 'sans_coordonnees']
+              values: ['rattache', 'a_cheval', 'hors_contour', 'sans_coordonnees']

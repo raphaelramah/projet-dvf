@@ -30,5 +30,4 @@ models:
           indetermine (exclu), autre (exclu). Vide pour les ventes qui ne sont pas du neuf.
         data_tests:
           - accepted_values:
-              arguments:
-                values: ['logement_connu', 'logement_probable', 'indetermine', 'autre']
+              values: ['logement_connu', 'logement_probable', 'indetermine', 'autre']
