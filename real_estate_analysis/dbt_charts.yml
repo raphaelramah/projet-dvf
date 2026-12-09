@@ -43,4 +43,4 @@
 sources:
   dvf:
     type: duckdb
-    path: ./dev.duckdb
+    path: "./{{ env_var('DBT_TARGET', 'dev') }}.duckdb"
