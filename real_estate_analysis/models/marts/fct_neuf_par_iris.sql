@@ -24,16 +24,18 @@ with ventes as (
         rattachement.code_iris,
         -- prix au m² retenu : logements connus uniquement, et seulement entre les bornes
         case
-            when mutations.categorie_vente = 'logement_connu'
+            when
+                mutations.categorie_vente = 'logement_connu'
                 and mutations.surface_bati_logements > 0
                 and mutations.valeur_fonciere / mutations.surface_bati_logements
-                    between {{ prix_m2_min }} and {{ prix_m2_max }}
+                between {{ prix_m2_min }} and {{ prix_m2_max }}
                 then mutations.valeur_fonciere / mutations.surface_bati_logements
         end as prix_m2_retenu
     from {{ ref('int_dvf_mutations') }} as mutations
     inner join {{ ref('int_dvf_mutations_iris') }} as rattachement
         on mutations.id_mutation = rattachement.id_mutation
-    where mutations.categorie_vente in ('logement_connu', 'logement_probable')
+    where
+        mutations.categorie_vente in ('logement_connu', 'logement_probable')
         and rattachement.statut_iris = 'rattache'
 ),
 
@@ -84,15 +86,23 @@ select
     coalesce(stats_iris.nb_ventes_connues, 0) as nb_ventes_connues,
     coalesce(stats_iris.nb_ventes_logements, 0) as nb_ventes_logements,
     coalesce(parcelles_iris.nb_parcelles, 0) as nb_parcelles,
-    case when stats_iris.nb_ventes_connues >= {{ seuil_ventes }}
-        then stats_iris.ticket_median end as ticket_median,
+    case
+        when stats_iris.nb_ventes_connues >= {{ seuil_ventes }}
+            then stats_iris.ticket_median
+    end as ticket_median,
     stats_iris.nb_ventes_prix,
-    case when stats_iris.nb_ventes_connues >= {{ seuil_ventes }}
-        then stats_iris.prix_m2_p10 end as prix_m2_p10,
-    case when stats_iris.nb_ventes_connues >= {{ seuil_ventes }}
-        then stats_iris.prix_m2_p50 end as prix_m2_p50,
-    case when stats_iris.nb_ventes_connues >= {{ seuil_ventes }}
-        then stats_iris.prix_m2_p90 end as prix_m2_p90
+    case
+        when stats_iris.nb_ventes_connues >= {{ seuil_ventes }}
+            then stats_iris.prix_m2_p10
+    end as prix_m2_p10,
+    case
+        when stats_iris.nb_ventes_connues >= {{ seuil_ventes }}
+            then stats_iris.prix_m2_p50
+    end as prix_m2_p50,
+    case
+        when stats_iris.nb_ventes_connues >= {{ seuil_ventes }}
+            then stats_iris.prix_m2_p90
+    end as prix_m2_p90
 from {{ ref('stg_geospacial_coordinates') }} as contours
 left join stats_iris
     on contours.code_iris = stats_iris.code_iris

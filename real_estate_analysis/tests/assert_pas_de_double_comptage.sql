@@ -6,7 +6,8 @@ with attendu as (
     from {{ ref('int_dvf_mutations') }} as mutations
     inner join {{ ref('int_dvf_mutations_iris') }} as rattachement
         on mutations.id_mutation = rattachement.id_mutation
-    where mutations.categorie_vente in ('logement_connu', 'logement_probable')
+    where
+        mutations.categorie_vente in ('logement_connu', 'logement_probable')
         and rattachement.statut_iris = 'rattache'
 ),
 

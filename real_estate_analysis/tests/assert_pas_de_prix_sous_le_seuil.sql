@@ -6,7 +6,8 @@ select
     prix_m2_p50,
     ticket_median
 from {{ ref('fct_neuf_par_iris') }}
-where not seuil_atteint
+where
+    not seuil_atteint
     and (
         prix_m2_p10 is not null
         or prix_m2_p50 is not null
