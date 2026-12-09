@@ -1,0 +1,36 @@
+title: Prix du neuf par quartier (IRIS), Nord
+source: dvf
+queries:
+  classement:
+    sql: |
+      select nom_iris || ' (' || nom_commune || ')' as quartier,
+             prix_m2_p50 as prix_median_m2,
+             prix_m2_p10,
+             prix_m2_p90,
+             nb_ventes_connues as ventes,
+             nb_parcelles as programmes_probables
+      from fct_neuf_par_iris
+      where seuil_atteint
+      order by prix_m2_p50 desc
+      limit 15
+  synthese:
+    sql: |
+      select count(*) filter (where seuil_atteint) as quartiers_fiables,
+             count(*) as quartiers_total
+      from fct_neuf_par_iris
+text: |
+  **{{ queries.synthese.one.quartiers_fiables }} quartiers sur {{ queries.synthese.one.quartiers_total }}** ont assez de ventes (au moins 10) pour afficher un prix.
+  Un quartier correspond souvent à un seul programme : lis les prix comme un ordre de grandeur.
+charts:
+  prix:
+    type: bar
+    query: classement
+    x: quartier
+    y: prix_median_m2
+    title: Prix médian du neuf (euros/m2), 15 quartiers les plus chers
+  detail:
+    type: table
+    query: classement
+rows:
+  - prix
+  - detail
