@@ -4,7 +4,7 @@ Projet d'analytics engineering construit avec **dbt** et **DuckDB** sur les tran
 
 **Rôle simulé : promoteur immobilier.** Il doit décider où lancer un programme de logements neufs, et ne dispose que des transactions passées. Le livrable est une estimation prudente du prix du neuf au m² par quartier (pire cas, cas médian, meilleur cas), accompagnée du volume de ventes et d'un indicateur de fiabilité.
 
-**Dashboard en ligne : https://playful-belekoy-18fe4c.netlify.app**
+**Dashboard en ligne : [https://playful-belekoy-18fe4c.netlify.app](https://playful-belekoy-18fe4c.netlify.app/prod/)**
 
 ## Résultat
 
