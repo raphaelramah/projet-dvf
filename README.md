@@ -20,8 +20,6 @@ Les prix médians de ces 57 quartiers vont de 2 418 à 6 479 €/m² ; la moiti�
 
 Les deux premiers reposent sur peu de ventes, issues d'un ou deux programmes : ces prix sont à lire comme des ordres de grandeur. Le détail (P10, P90, classement des 15 premiers) est dans le dashboard.
 
-![Dashboard : classement des quartiers par prix du neuf au m²](docs/dashboard.png)
-
 ## Sommaire
 
 - [Résultat](#résultat)
