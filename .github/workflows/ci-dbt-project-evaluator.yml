@@ -50,7 +50,7 @@ jobs:
         run: dbt parse
 
       - name: Run dbt project evaluator
-        run: dbt build --target ci --select package:dbt_project_evaluator
+        run: dbt build --target ci --select package:dbt_project_evaluator dbt_project_evaluator_exceptions
 
       - name: Upload dbt artifacts
         if: always()
