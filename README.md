@@ -18,7 +18,9 @@ Les prix médians de ces 57 quartiers vont de 2 418 à 6 479 €/m² ; la moiti�
 | Lille Centre 19 (Lille) | 6 042 € | 21 | 2 |
 | Grand Boulevard 2 (La Madeleine) | 5 476 € | 51 | 1 |
 
-Les deux premiers reposent sur peu de ventes, issues d'un ou deux programmes : ces prix sont à lire comme des ordres de grandeur. Le détail (P10, P90, classement des 15 premiers) est dans le dashboard.
+Ces trois quartiers reposent chacun sur une ou deux parcelles, donc sur un ou deux programmes : leurs prix sont à lire comme des ordres de grandeur. Le détail (P10, P90, classement des 15 premiers) est dans le dashboard.
+
+**Comment lire le résultat.** Le classement par prix médian met en tête des quartiers qui reposent sur peu de programmes. Pour fonder une hypothèse de prix, un promoteur prudent regarde plutôt le pire cas (P10) des quartiers qui reposent sur plusieurs parcelles. Parmi ceux qui ont au moins 3 parcelles, les meilleurs pires cas se situent entre 2 700 et 4 200 €/m² : Berckem-Kléber-Saint-Charles 3 à La Madeleine (P10 à 4 206 €/m², 46 ventes), École-Béguinage à Saint-André-lez-Lille (3 908 €/m²), Breucq à Villeneuve-d'Ascq (3 532 €/m²), et deux marchés profonds à Valenciennes (Saint-Michel, 130 ventes) et Marquette-lez-Lille (Lommelet, 126 ventes), autour de 3 000 €/m². Le nombre de parcelles est un indicateur approché du nombre de programmes : un même programme peut s'étendre sur plusieurs parcelles.
 
 ## Sommaire
 
