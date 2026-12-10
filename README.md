@@ -10,7 +10,7 @@ Projet d'analytics engineering construit avec **dbt** et **DuckDB** sur les tran
 
 Sur 1 345 quartiers du Nord, 57 ont au moins 10 ventes de logements neufs de type connu : ce sont les seuls pour lesquels un prix est affiché.
 
-Exemple de lecture : les trois quartiers au prix médian le plus élevé parmi ces 57 :
+Les prix médians de ces 57 quartiers vont de 2 418 à 6 479 €/m² ; la moitié se situe entre 3 443 et 4 397 €/m², et la médiane est à 4 022 €/m². Exemple de lecture : les trois quartiers au prix médian le plus élevé :
 
 | Quartier | Prix médian au m² | Ventes | Programmes probables |
 |---|---|---|---|
@@ -19,6 +19,8 @@ Exemple de lecture : les trois quartiers au prix médian le plus élevé parmi c
 | Grand Boulevard 2 (La Madeleine) | 5 480 € | 51 | 1 |
 
 Les deux premiers reposent sur peu de ventes, issues d'un ou deux programmes : ces prix sont à lire comme des ordres de grandeur. Le détail (P10, P90, classement des 15 premiers) est dans le dashboard.
+
+![Dashboard : classement des quartiers par prix du neuf au m²](docs/dashboard.png)
 
 ## Sommaire
 
@@ -32,6 +34,7 @@ Les deux premiers reposent sur peu de ventes, issues d'un ou deux programmes : c
 - [CI/CD](#cicd)
 - [Lancer le projet](#lancer-le-projet)
 - [Limites](#limites)
+- [Sources](#sources)
 
 ## La question métier
 
@@ -45,22 +48,15 @@ Un promoteur achète un terrain, y fait construire des logements et les vend, so
 2. Combien me coûte le terrain dans ce même quartier ?
 3. Combien de logements puis-je espérer vendre, et vite ?
 
-DVF renseigne les prix de vente du neuf, les prix des terrains et le nombre de ventes, mais pas le coût de construction. Ce projet traite les questions 1 et 3, c'est-à-dire le côté ventes.
+DVF renseigne les prix de vente du neuf, les prix des terrains et le nombre de ventes, mais pas le coût de construction. Ce projet traite les questions 1 et 3, c'est-à-dire le côté ventes. Les deux se lisent ensemble, et sous 10 ventes le prix n'est pas affiché.
 
 Le promoteur engage des capitaux importants sur plusieurs années. Cinq principes en découlent :
 
-- il décide sur un risque et non sur une moyenne : pire cas, cas médian, meilleur cas (P10, P50, P90), car le minimum et le maximum sont trop sensibles à une vente atypique ;
+- il décide sur un risque et non sur une moyenne : pire cas, cas médian, meilleur cas (P10, P50, P90), car le minimum et le maximum sont trop sensibles à une vente atypique. P10 est le prix en dessous duquel se font 10 % des ventes, P90 celui au-dessus duquel se font les 10 % les plus chères ;
 - il se méfie d'un chiffre fondé sur peu de ventes, ou sur les ventes d'un seul programme, qui se ressemblent et ne sont pas indépendantes ;
 - il préfère sous-estimer le marché que le surestimer : compter un terrain comme un logement rendrait un quartier plus liquide qu'il ne l'est ;
 - il vend des appartements : maisons, locaux commerciaux et ventes en bloc sont exclus ;
 - il lit le prix et le volume ensemble : un prix élevé sur très peu de ventes ne dit presque rien.
-
-### Les questions posées
-
-1. À quel prix peut-on raisonnablement vendre le m² neuf dans chaque quartier (pire cas, cas médian, meilleur cas) ?
-2. Le quartier absorbe-t-il assez de logements ? Le nombre de ventes passées mesure la profondeur du marché.
-
-Les deux se lisent ensemble. Sous 10 ventes, le prix n'est pas affiché.
 
 ### Limites de lecture
 
@@ -164,11 +160,11 @@ Le projet est validé par `dbt build` (tous les modèles et tous les tests).
 | `assert_pas_de_double_comptage` | La somme des ventes par quartier égale le nombre de ventes rattachées dans le modèle intermédiaire : la jointure spatiale ne duplique aucune vente |
 | `assert_pas_de_prix_sous_le_seuil` | Aucun prix n'est affiché quand le seuil n'est pas atteint |
 
-Le suivi quotidien de la qualité est assuré par **Elementary**. La revue de structure du projet est assurée par **dbt-project-evaluator** (voir [Limites](#limites) pour son état actuel).
+Le suivi quotidien de la qualité est assuré par **Elementary**. La revue de structure du projet est assurée par **dbt-project-evaluator** (zéro avertissement, trois exceptions documentées : voir [Limites](#limites)).
 
 ## Le dashboard
 
-Un premier tableau de bord, construit avec **dbt Charts**, se trouve dans `real_estate_analysis/charts/prix_neuf.yml`. Il affiche :
+Le tableau de bord, construit avec **dbt Charts** et publié sur [le site du projet](https://playful-belekoy-18fe4c.netlify.app), est décrit dans `real_estate_analysis/charts/prix_neuf.yml`. Il affiche :
 
 - le nombre de quartiers fiables sur le total, avec le rappel qu'un quartier correspond souvent à un seul programme ;
 - le classement des 15 quartiers les plus chers parmi ceux qui atteignent le seuil ;
@@ -193,6 +189,8 @@ Les workflows GitHub Actions (`.github/workflows/`) s'exécutent automatiquement
 | Push sur `main` | Déploiement en preprod |
 | Version (`v*`) | Déploiement en prod |
 | Chaque jour | `dbt build` et rapport de qualité Elementary |
+
+Le site Netlify, qui affiche les dashboards de preprod et de prod, est déployé par le workflow « CD - Deploy site », lancé à la main (« Run workflow ») après un déploiement de preprod ou de prod.
 
 ## Lancer le projet
 
