@@ -14,9 +14,9 @@ Les prix médians de ces 57 quartiers vont de 2 418 à 6 479 €/m² ; la moiti�
 
 | Quartier | Prix médian au m² | Ventes | Programmes probables |
 |---|---|---|---|
-| Lille Centre 6 (Lille) | 6 480 € | 15 | 1 |
-| Lille Centre 19 (Lille) | 6 040 € | 21 | 2 |
-| Grand Boulevard 2 (La Madeleine) | 5 480 € | 51 | 1 |
+| Lille Centre 6 (Lille) | 6 479 € | 15 | 1 |
+| Lille Centre 19 (Lille) | 6 042 € | 21 | 2 |
+| Grand Boulevard 2 (La Madeleine) | 5 476 € | 51 | 1 |
 
 Les deux premiers reposent sur peu de ventes, issues d'un ou deux programmes : ces prix sont à lire comme des ordres de grandeur. Le détail (P10, P90, classement des 15 premiers) est dans le dashboard.
 
