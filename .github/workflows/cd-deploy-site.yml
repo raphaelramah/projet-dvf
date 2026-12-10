@@ -78,14 +78,14 @@ jobs:
             --schemas "$EXPORT_SCHEMAS" \
             --max-table-mb "$EXPORT_MAX_TABLE_MB"
 
-      # TODO : décommenter ces lignes (et le job deploy-pages) pour publier le site sur GitHub Pages
-      # - uses: actions/configure-pages@v5
-      #   if: github.event.repository.private == false
+      # Publication sur GitHub Pages (repo public)
+      - uses: actions/configure-pages@v5
+        if: github.event.repository.private == false
 
-      # - uses: actions/upload-pages-artifact@v3
-      #   if: github.event.repository.private == false
-      #   with:
-      #     path: site
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event.repository.private == false
+        with:
+          path: site
 
       # Copie du site pour le job Netlify (fonctionne aussi avec un repo privé)
       - uses: actions/upload-artifact@v4
@@ -114,18 +114,17 @@ jobs:
           NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
         run: npx --yes netlify-cli@17 deploy --dir=site --prod
 
-  # TODO : décommenter ce job (et les deux étapes Pages du job build) pour publier le site sur GitHub Pages
-  # deploy-pages:
-  #   name: Deploy to GitHub Pages
-  #   needs: build
-  #   if: github.event.repository.private == false
-  #   runs-on: ubuntu-latest
-  #   permissions:
-  #     pages: write
-  #     id-token: write
-  #   environment:
-  #     name: github-pages
-  #     url: ${{ steps.deployment.outputs.page_url }}
-  #   steps:
-  #     - id: deployment
-  #       uses: actions/deploy-pages@v4
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
