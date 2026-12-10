@@ -4,7 +4,7 @@ Projet d'analytics engineering construit avec **dbt** et **DuckDB** sur les tran
 
 **Rôle simulé : promoteur immobilier.** Il doit décider où lancer un programme de logements neufs, et ne dispose que des transactions passées. Le livrable est une estimation prudente du prix du neuf au m² par quartier (pire cas, cas médian, meilleur cas), accompagnée du volume de ventes et d'un indicateur de fiabilité.
 
-**Dashboard en ligne : [https://app.netlify.com/projects/projet-dvf-nord-raphael/](https://projet-dvf-nord-raphael.netlify.app/)**
+**Site en ligne : [https://raphaelramah.github.io/projet-dvf/](https://raphaelramah.github.io/projet-dvf/)** (dashboard, documentation dbt, qualité des données, explorateur SQL). Le même site est aussi publié sur [Netlify](https://projet-dvf-nord-raphael.netlify.app/).
 
 ## Résultat
 
@@ -98,6 +98,8 @@ real_estate_analysis/
 | `int_dvf_mutations_iris` | une ligne par vente | Rattachement de chaque vente à son quartier par jointure spatiale, avec un **statut** (`rattache`, `a_cheval`, `hors_contour`, `sans_coordonnees`) |
 | `fct_neuf_par_iris` | une ligne par quartier | Effectifs, prix au m² (P10, médiane, P90), indicateur de fiabilité |
 
+Le projet compte 5 modèles en 3 couches : 2 en staging, 2 en intermediate et 1 mart. Il n'y a qu'un seul mart parce qu'il ne couvre que le côté ventes du calcul du promoteur. Le prix du foncier et la marge apparente ajouteront un modèle et un second mart.
+
 ### Colonnes de `fct_neuf_par_iris`
 
 | Colonne | Contenu |
@@ -164,7 +166,7 @@ Le suivi quotidien de la qualité est assuré par **Elementary**. La revue de st
 
 ## Le dashboard
 
-Le tableau de bord, construit avec **dbt Charts** et publié sur [le site du projet](https://playful-belekoy-18fe4c.netlify.app), est décrit dans `real_estate_analysis/charts/prix_neuf.yml`. Il affiche :
+Le tableau de bord, construit avec **dbt Charts** et publié sur [le site du projet](https://raphaelramah.github.io/projet-dvf/), est décrit dans `real_estate_analysis/charts/prix_neuf.yml`. Il affiche :
 
 - le nombre de quartiers fiables sur le total, avec le rappel qu'un quartier correspond souvent à un seul programme ;
 - le classement des 15 quartiers les plus chers parmi ceux qui atteignent le seuil ;
