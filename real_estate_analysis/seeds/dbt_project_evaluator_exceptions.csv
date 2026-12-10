@@ -1,0 +1,4 @@
+fct_name,column_name,id_to_exclude,comment
+fct_sources_without_freshness,resource_name,dvf.dvf,"DVF est un historique fige charge une fois : un controle de fraicheur na pas de sens"
+fct_missing_primary_key_tests,resource_name,stg_dvf,"Donnees DVF brutes : une ligne par lot de transaction, pas de cle naturelle"
+fct_rejoining_of_upstream_concepts,child,fct_neuf_par_iris,"Jointure volontaire : refactor envisage plus tard, les trois tests singuliers protegent les resultats"

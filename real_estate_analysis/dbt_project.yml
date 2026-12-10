@@ -46,3 +46,7 @@ models:
 data_tests:
   dbt_project_evaluator:
     +severity: "{{ 'error' if target.name == 'ci' else 'warn' }}"
+seeds:
+  dbt_project_evaluator:
+    dbt_project_evaluator_exceptions:
+      +enabled: false
