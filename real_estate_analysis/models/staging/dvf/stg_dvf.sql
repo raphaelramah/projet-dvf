@@ -18,7 +18,7 @@ renamed as (
 
         -- dates
         date_mutation,
-        year(date_mutation)  as annee_mutation,
+        year(date_mutation) as annee_mutation,
         month(date_mutation) as mois_mutation,
 
         -- mutation

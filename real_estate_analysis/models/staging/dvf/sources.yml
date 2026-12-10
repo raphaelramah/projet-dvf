@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: dvf
+    description: "Demandes de valeurs foncières (DVF géolocalisé, DGFiP), chargées dans la base par la macro load_dvf pour les départements et années définis dans dbt_project.yml."
+    schema: main
+    tables:
+      - name: dvf
+        description: "Transactions immobilières du Nord (59), années 2022 et 2023. Une ligne par lot de transaction."

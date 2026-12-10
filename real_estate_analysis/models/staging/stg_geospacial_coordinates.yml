@@ -6,6 +6,9 @@ models:
     columns:
       - name: code_iris
         description: "Code IRIS (9 caractères)"
+        data_tests:
+          - unique
+          - not_null
       - name: nom_iris
         description: "Nom de l'IRIS"
       - name: nom_commune
