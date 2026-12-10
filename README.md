@@ -1,14 +1,16 @@
-# Où le neuf se vend-il le plus cher dans le Nord ? Une analyse DVF par quartier
+# Estimer le prix du neuf par quartier dans le Nord : un outil d'aide à la décision pour un promoteur (DVF 2022-2023)
 
 Projet d'analytics engineering construit avec **dbt** et **DuckDB** sur les transactions immobilières publiques (DVF) du département du Nord (59), rattachées aux quartiers (IRIS) par jointure spatiale.
 
-**Rôle simulé : promoteur immobilier.** Il doit décider où lancer un programme de logements neufs, et ne dispose que des transactions passées. Le livrable est un classement des quartiers par prix du neuf au m², avec un indicateur clair de fiabilité.
+**Rôle simulé : promoteur immobilier.** Il doit décider où lancer un programme de logements neufs, et ne dispose que des transactions passées. Le livrable est une estimation prudente du prix du neuf au m² par quartier (pire cas, cas médian, meilleur cas), accompagnée du volume de ventes et d'un indicateur de fiabilité.
+
+**Dashboard en ligne : https://playful-belekoy-18fe4c.netlify.app**
 
 ## Résultat
 
 Sur 1 345 quartiers du Nord, 57 ont au moins 10 ventes de logements neufs de type connu : ce sont les seuls pour lesquels un prix est affiché.
 
-Les trois quartiers au prix médian le plus élevé :
+Exemple de lecture : les trois quartiers au prix médian le plus élevé parmi ces 57 :
 
 | Quartier | Prix médian au m² | Ventes | Programmes probables |
 |---|---|---|---|
@@ -37,17 +39,25 @@ Le projet adopte le point de vue d'un promoteur de logements collectifs qui cher
 
 ### Le raisonnement du promoteur
 
-Un promoteur gagne de l'argent si ses ventes couvrent le terrain et la construction. DVF renseigne les prix de vente et les prix des terrains, pas le coût de construction. Ce projet traite le côté ventes.
+Un promoteur achète un terrain, y fait construire des logements et les vend, souvent avant la fin des travaux (VEFA). Il ne gagne de l'argent que si ce qu'il encaisse dépasse ce qu'il dépense : ventes moins terrain moins construction. Avant d'acheter, il se pose trois questions :
 
-Le promoteur engage des capitaux importants sur plusieurs années. Trois principes en découlent :
+1. À quel prix puis-je vendre le m² neuf dans ce quartier ?
+2. Combien me coûte le terrain dans ce même quartier ?
+3. Combien de logements puis-je espérer vendre, et vite ?
 
-- il raisonne sur un risque et non sur une moyenne : pire cas, cas médian, meilleur cas (P10, P50, P90) ;
-- il préfère sous-estimer le marché que le surestimer, et se méfie d'un chiffre fondé sur peu de ventes ou sur un seul programme ;
-- il vend des appartements : maisons, locaux commerciaux et ventes en bloc sont exclus.
+DVF renseigne les prix de vente du neuf, les prix des terrains et le nombre de ventes, mais pas le coût de construction. Ce projet traite les questions 1 et 3, c'est-à-dire le côté ventes.
+
+Le promoteur engage des capitaux importants sur plusieurs années. Cinq principes en découlent :
+
+- il décide sur un risque et non sur une moyenne : pire cas, cas médian, meilleur cas (P10, P50, P90), car le minimum et le maximum sont trop sensibles à une vente atypique ;
+- il se méfie d'un chiffre fondé sur peu de ventes, ou sur les ventes d'un seul programme, qui se ressemblent et ne sont pas indépendantes ;
+- il préfère sous-estimer le marché que le surestimer : compter un terrain comme un logement rendrait un quartier plus liquide qu'il ne l'est ;
+- il vend des appartements : maisons, locaux commerciaux et ventes en bloc sont exclus ;
+- il lit le prix et le volume ensemble : un prix élevé sur très peu de ventes ne dit presque rien.
 
 ### Les questions posées
 
-1. À quel prix le m² neuf se vend-il dans chaque quartier (pire cas, cas médian, meilleur cas) ?
+1. À quel prix peut-on raisonnablement vendre le m² neuf dans chaque quartier (pire cas, cas médian, meilleur cas) ?
 2. Le quartier absorbe-t-il assez de logements ? Le nombre de ventes passées mesure la profondeur du marché.
 
 Les deux se lisent ensemble. Sous 10 ventes, le prix n'est pas affiché.
@@ -228,7 +238,8 @@ order by prix_m2_p50 desc;
 - Le seuil compte des ventes et non des programmes.
 - Pas de lecture par année (deux années regroupées). Un éventuel effet de prix entre 2022 et 2023 n'est pas mesuré.
 - Seules 33,7 % des ventes de neuf permettent de calculer un prix au m² (surface de logement connue). Les prix reposent donc sur un tiers des ventes : si ce tiers diffère des autres (type de logement, programme), le prix peut s'en écarter.
-- `dbt-project-evaluator` signale encore quelques points de structure (clés primaires des modèles de staging, rangement de `stg_dvf`, une règle sur les jointures de `fct_neuf_par_iris`). Ils sont connus et n'affectent pas les résultats.
+- `dbt-project-evaluator` ne signale plus aucun avertissement, mais trois exceptions sont documentées dans `real_estate_analysis/seeds/dbt_project_evaluator_exceptions.csv` : pas de contrôle de fraîcheur de la source (historique chargé une fois), pas de clé primaire sur `stg_dvf` (une ligne par lot de transaction), et une jointure volontaire dans `fct_neuf_par_iris`, protégée par trois tests singuliers.
+- Le côté foncier (prix du terrain) et l'écart apparent entre prix de vente et prix du foncier ne sont pas traités : le projet couvre le côté ventes.
 - Quelques ventes isolées (surfaces de terrain extrêmes, appariements de ventes suspects) restent à examiner.
 
 ## Sources
